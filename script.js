@@ -1,6 +1,6 @@
 const bootContainer = document.getElementById("boot-sequence");
 const fastfetch = document.getElementById("fastfetch");
-const prompt = document.getElementById("prompt");
+const promptBox = document.getElementById("prompt");
 
 function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -14,9 +14,8 @@ async function typeLine(text, speed = 20) {
     bootContainer.innerHTML += "<br>";
 }
 
+// boot sequence
 async function runBoot() {
-
-    // Kernel lines
     await typeLine("Loading Linux linux ...", 10);
     await typeLine("Loading initial ramdisk ...", 10);
     await sleep(1000);
@@ -28,29 +27,22 @@ async function runBoot() {
 
     bootContainer.innerHTML = "";
 
-    // Login
     await typeLine("Arch Linux 6.18.9-arch1-2 (tty1)", 15);
     await sleep(500);
 
     bootContainer.innerHTML += "login: ";
     await sleep(400);
 
-    await typeLine("m4lwhere", 120);
+    await typeLine("anonymous", 120);
 
     bootContainer.innerHTML += "Password: ";
-    await sleep(500);
-
-    for (let i = 0; i < 8; i++) {
-        bootContainer.innerHTML += "*";
-        await sleep(100);
-    }
+    await sleep(600);
 
     bootContainer.innerHTML += "<br>";
     await sleep(700);
 
     bootContainer.innerHTML += "<br>";
 
-    // ✅ Add X.Org block here (instant print, like real logs)
     bootContainer.innerHTML += `
 X.Org X Server 1.21.1.21<br>
 X Protocol Version 11, Revision 0<br>
@@ -65,18 +57,17 @@ Markers: (--) probed, (**) from config file, (==) default setting,<br>
 (++) from command line, (!!) notice, (II) informational,<br>
 (WW) warning, (EE) error, (NI) not implemented, (??) unknown.<br><br>
 
-Log file: "/home/m4lwhere/.local/share/xorg/Xorg.0.log"<br>
+Log file: "/home/anonymous/.local/share/xorg/Xorg.0.log"<br>
 Using config directory: "/etc/X11/xorg.conf.d"<br>
 Using system config directory: "/usr/share/X11/xorg.conf.d"<br>
 `;
 
     await sleep(2000);
 
-    // Transition
     bootContainer.innerHTML = "";
     fastfetch.style.display = "block";
-    prompt.style.display = "block";
+    promptBox.style.display = "block";
+    document.dispatchEvent(new Event("boot-done"));
 }
 
 document.addEventListener("DOMContentLoaded", runBoot);
-
