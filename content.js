@@ -1,5 +1,14 @@
-// terminal files
+// trek pics in assets/artifacts/<folder>
+function photos(folder, count) {
+    let pics = {};
+    for (let i = 1; i <= count; i++) {
+        let name = String(i).padStart(2, "0") + ".jpg";
+        pics[name] = "assets/artifacts/" + folder + "/" + name;
+    }
+    return pics;
+}
 
+// terminal files
 var homeFolder = {
 
     "about.txt": `hey, i'm Yash (aka m4lwhere)
@@ -91,6 +100,9 @@ top 500 teams`,
     },
 
     "hobbies": {
+        "abc": photos("abc", 20),
+        "harishchandragad": photos("harishchandragad", 9),
+
         "tennis.txt": `tennis
 (write something here: how long you've played, favourite shot...)`,
         "swimming.txt": `swimming
@@ -104,11 +116,7 @@ top 500 teams`,
     ".secrets": {
         "readme.txt": `you found the hidden folder, nice.
 there's an encrypted note in here. crack it.`,
-        "note.enc": `avpr jbex. lbh whfg oebxr ebg13.
-gur synt vf synt{p0ate4gf_l0h_s0haq_gu3_f3pe3g}
-erny pelcgb vf uneqre: nfx zr nobhg tebfgy-512.
-
--- hint: Caesar shifted by 3. this one shifts by 13.`
+        "note.enc": "IAQCHVc/EiQKXE8bNxhhBRoJEGQAEgw5AFIKFSNeREBLFQcdVz8cCABhBBRPBCsHExMEcRMGCkMrAzkYcRotHEc6CBY3ExdSHhRBHxJmFzx4Fx0ZLFAxFx4MECZPAQhhBxwKBjYKTU4vFApPDT5FCBsjGhVPAzcLAQ8NbEdDXVlGb0tZYRobAQNoSSQJEREAM1IBBx4zBCQWUg0OdUNvUgYHHjdPGAAkUgEHHiIbBE4jC1JeRGI="
     }
 };
 

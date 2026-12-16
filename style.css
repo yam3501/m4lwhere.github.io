@@ -79,6 +79,139 @@ a {
 }
 
 
+/* header */
+#header {
+	grid-column: 1 / -1;
+	text-align: center;
+	padding: 20px 16px 10px;
+}
+
+#header h1 {
+	margin: 0;
+	font-family: press-start-2p, monospace;
+	font-size: 34px;
+	font-weight: normal;
+	color: lime;
+	text-shadow: 4px 4px #005500;
+}
+
+#header p {
+	margin: 12px 0;
+	color: #bbb;
+	font-size: 22px;
+}
+
+#header marquee {
+	padding-top: 8px;
+	border-top: 1px dashed #444;
+	color: #ffcc00;
+}
+
+/* now + updates */
+.list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	font-size: 20px;
+	line-height: 1.35;
+}
+
+.list li {
+	margin-bottom: 6px;
+}
+
+.list b {
+	color: lime;
+	font-weight: normal;
+}
+
+#updates b {
+	color: #ffcc00;
+	margin-right: 6px;
+}
+
+/* treks */
+.box h3 {
+	margin: 4px 0 8px;
+	color: lime;
+	font-size: 22px;
+	font-weight: normal;
+}
+
+.photo-row {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 8px;
+	margin-bottom: 14px;
+}
+
+.photo-row img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border: 2px solid #444;
+}
+
+.photo-row a:hover img {
+	border-color: lime;
+}
+
+.box p.dim {
+	margin: 0;
+}
+
+/* buttons */
+#footer {
+	grid-column: 1 / -1;
+	display: flex;
+	gap: 40px;
+}
+
+#my-button {
+	width: 340px;
+	flex-shrink: 0;
+	text-align: center;
+}
+
+#my-button p {
+	margin: 8px 0;
+	color: #bbb;
+}
+
+#my-button textarea {
+	width: 100%;
+	height: 64px;
+	padding: 6px;
+	background: black;
+	color: lime;
+	border: 1px solid #444;
+	font-family: monospace;
+	font-size: 12px;
+	resize: none;
+}
+
+#footer > div:last-child {
+	flex-grow: 1;
+}
+
+#stamps {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+#footer img {
+	display: block;
+	margin: 0 auto;
+	image-rendering: pixelated;
+}
+
+#stamps img {
+	margin: 0;
+}
+
 /* terminal */
 #terminal {
 	height: 610px;
@@ -141,14 +274,36 @@ a {
 
 .preview {
 	display: block;
-	width: 100%;
+	max-width: 100%;
+	max-height: 540px;
 	margin: 6px 0 2px;
 	border: 2px solid #444;
 }
 
 iframe.preview {
+	width: 100%;
 	height: 560px;
+	max-height: none;
 	background: white;
+}
+
+.gallery {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 6px;
+	margin: 6px 0 2px;
+}
+
+.gallery img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border: 2px solid #444;
+}
+
+.gallery a:hover img {
+	border-color: lime;
 }
 
 #cursor {
@@ -273,7 +428,9 @@ iframe.preview {
 
 /* win95 scrollbars! */
 @supports (-moz-appearance: none) {
-	html, #terminal {
+
+	html,
+	#terminal {
 		scrollbar-color: #c0c0c0 #dfdfdf;
 	}
 }
@@ -356,9 +513,17 @@ iframe.preview {
 	line-height: 1;
 }
 
-.hood { color: #6e6e6e; }
-.crack { color: #ff2a2a; }
-.glow { color: #ff8a8a; }
+.hood {
+	color: #6e6e6e;
+}
+
+.crack {
+	color: #ff2a2a;
+}
+
+.glow {
+	color: #ff8a8a;
+}
 
 #rain {
 	position: fixed;

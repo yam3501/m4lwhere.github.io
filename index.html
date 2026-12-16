@@ -12,6 +12,14 @@
 
 <body>
     <main id="layout">
+        <!-- header -->
+        <header id="header" class="box">
+            <h1>m4lwhere's palace</h1>
+            <p>Yash Mhaskar's little corner of the internet</p>
+            <marquee scrollamount="5">hello, friend? &#10022; i use arch btw &#10022; there are secrets hidden around
+                here &#10022; hack the planet!</marquee>
+        </header>
+
         <div class="column">
             <!-- terminal -->
             <section id="terminal" class="box">
@@ -73,12 +81,12 @@
                 <h2 class="box-title">Achievements</h2>
                 <ul id="achievement-list">
                     <li>
-                        <b>Research Intern, DRDO SAG</b>
-                        <span>Automated cryptanalysis of Grøstl-512 (Jul-Sep 2026)</span>
+                        <b>Research Intern @ASTRA Lab, IIT Madras</b>
+                        <span>CyStar, Dec 2026 - Feb 2027</span>
                     </li>
                     <li>
-                        <b>Research Intern, IIT Madras ASTRA Lab</b>
-                        <span>CyStar, Dec 2026 - Feb 2027</span>
+                        <b>Research Intern, @SAG, DRDO</b>
+                        <span>Automated cryptanalysis of Grøstl-512 (Jul-Sep 2026)</span>
                     </li>
                     <li>
                         <b>Kaspersky CTF: 34th in Asia-Oceania</b>
@@ -99,9 +107,52 @@
                     </li>
                 </ul>
             </section>
+
+            <!-- treks. more pics in the terminal -->
+            <section class="box">
+                <h2 class="box-title">Treks</h2>
+                <h3>annapurna base camp</h3>
+                <div class="photo-row">
+                    <a href="assets/artifacts/abc/01.jpg" target="_blank"><img src="assets/artifacts/abc/01.jpg"
+                            alt="annapurna" loading="lazy"></a>
+                    <a href="assets/artifacts/abc/02.jpg" target="_blank"><img src="assets/artifacts/abc/02.jpg"
+                            alt="machapuchare" loading="lazy"></a>
+                    <a href="assets/artifacts/abc/17.jpg" target="_blank"><img src="assets/artifacts/abc/17.jpg"
+                            alt="lake reflection" loading="lazy"></a>
+                    <a href="assets/artifacts/abc/19.jpg" target="_blank"><img src="assets/artifacts/abc/19.jpg"
+                            alt="mountain dog" loading="lazy"></a>
+                    <a href="assets/artifacts/abc/20.jpg" target="_blank"><img src="assets/artifacts/abc/20.jpg"
+                            alt="night silhouette" loading="lazy"></a>
+                </div>
+                <h3>harishchandragad</h3>
+                <div class="photo-row">
+                    <a href="assets/artifacts/harishchandragad/01.jpg" target="_blank"><img
+                            src="assets/artifacts/harishchandragad/01.jpg" alt="cliffs at sunrise" loading="lazy"></a>
+                    <a href="assets/artifacts/harishchandragad/02.jpg" target="_blank"><img
+                            src="assets/artifacts/harishchandragad/02.jpg" alt="sunset shoot" loading="lazy"></a>
+                    <a href="assets/artifacts/harishchandragad/04.jpg" target="_blank"><img
+                            src="assets/artifacts/harishchandragad/04.jpg" alt="the plateau" loading="lazy"></a>
+                    <a href="assets/artifacts/harishchandragad/06.jpg" target="_blank"><img
+                            src="assets/artifacts/harishchandragad/06.jpg" alt="sunrise" loading="lazy"></a>
+                    <a href="assets/artifacts/harishchandragad/07.jpg" target="_blank"><img
+                            src="assets/artifacts/harishchandragad/07.jpg" alt="stars" loading="lazy"></a>
+                </div>
+                <p class="dim">more in the terminal: feh hobbies/abc</p>
+            </section>
         </div>
 
         <div class="column">
+            <!-- now -->
+            <section class="box">
+                <h2 class="box-title">Now</h2>
+                <ul class="list">
+                    <li><b>doing:</b> research intern @ ASTRA Lab, IIT Madras</li>
+                    <li><b>learning:</b> game development</li>
+                    <li><b>listening to:</b> Mohd Rafi</li>
+                    <li><b>next trek:</b> no idea</li>
+                </ul>
+            </section>
+
             <!-- matrix rain lives here -->
             <section id="matrix" class="box">
                 <canvas id="matrix-canvas"></canvas>
@@ -145,7 +196,41 @@
                 <h2 class="box-title">Artifacts</h2>
                 <img id="artifact" src="assets/images/Youareanidiot_virus.gif" alt="You Are An Idiot">
             </section>
+
+            <!-- updates, newest on top -->
+            <section class="box">
+                <h2 class="box-title">Updates</h2>
+                <ul class="list" id="updates">
+                    <li><b>16 dec 26</b> new look! header, now box, treks, buttons</li>
+                    <li><b>16 dec 26</b> trek pics + certs are in the terminal (try feh)</li>
+                    <li><b>16 dec 26</b> the terminal actually works now</li>
+                    <li><b>dec 26</b> started at ASTRA Lab, IIT Madras</li>
+                    <li><b>26 feb 26</b> started building the terminal</li>
+                </ul>
+            </section>
         </div>
+
+        <!-- buttons -->
+        <footer id="footer" class="box">
+            <div id="my-button">
+                <h2 class="box-title">My Button</h2>
+                <img src="assets/buttons/m4lwhere.gif" alt="m4lwhere's palace">
+                <p>link back if you want :)</p>
+                <textarea
+                    readonly><a href="https://yam3501.github.io"><img src="https://yam3501.github.io/assets/buttons/m4lwhere.gif" alt="m4lwhere's palace"></a></textarea>
+            </div>
+            <div>
+                <h2 class="box-title">Stamps</h2>
+                <div id="stamps">
+                    <img src="assets/buttons/arch.png" alt="arch btw">
+                    <img src="assets/buttons/vim.png" alt="vim">
+                    <img src="assets/buttons/ctf.png" alt="ctf player">
+                    <img src="assets/buttons/hack.png" alt="hack the planet">
+                    <img src="assets/buttons/rot13.png" alt="rot13">
+                    <img src="assets/buttons/trek.png" alt="trek mode">
+                </div>
+            </div>
+        </footer>
     </main>
 
     <!-- fsociety mask -->

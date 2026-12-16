@@ -20,7 +20,7 @@ let vimTries = 0;
 let secretsUnlocked = false;
 
 const commandNames = ["help", "clear", "echo", "whoami", "fastfetch", "date", "history", "pwd",
-    "ls", "cd", "cat", "tree", "open", "neko", "sudo", "hack", "whiterabbit", "cmatrix",
+    "ls", "cd", "cat", "feh", "zathura", "tree", "open", "neko", "sudo", "hack", "whiterabbit", "cmatrix",
     "fsociety", "nmap", "vim", "vi", "nano", "rm", "cowsay", "fortune", "sl"];
 
 // output
@@ -181,6 +181,8 @@ function doCommand(cmd, args) {
         case "ls": ls(args); break;
         case "cd": cd(args[0]); break;
         case "cat": cat(args); break;
+        case "feh": feh(args[0]); break;
+        case "zathura": zathura(args[0]); break;
         case "tree": tree(args); break;
         case "open": openLink(args.join("")); break;
         case "neko": toggleCat(); break;
@@ -208,6 +210,8 @@ function showHelp() {
   ls           list files (ls -a shows hidden ones)
   cd           change folder (cd .. goes up)
   cat          read a file
+  feh          look at pics (try: feh hobbies/abc)
+  zathura      read pdfs (try: zathura certs/ceh-cert.pdf)
   pwd          where am i
   tree         every folder at once
   open         open one of my profiles (open github)
@@ -275,7 +279,7 @@ function cat(args) {
         if (!path) printLine("cat: " + target + ": No such file or directory");
         else if (isLocked(path)) printLine("cat: " + target + ": Permission denied");
         else if (typeof getNode(path) == "object") printLine("cat: " + target + ": Is a directory");
-        else if (/\.(jpg|png|gif|pdf)$/.test(target)) showFile(getNode(path));
+        else if (/\.(jpg|png|gif|pdf)$/.test(target)) binaryJunk(target);
         else printHtml(addLinks(escapeHtml(getNode(path))));
     }
 }
@@ -289,6 +293,49 @@ function showFile(file) {
         img.onload = scrollDown;
     }
     printHtml('<a href="' + file + '" target="_blank">open full size</a>');
+}
+
+// cat on a pic or pdf just spits out garbage, like the real one
+function binaryJunk(target) {
+    let junk = "����JFIF";
+    if (target.endsWith(".pdf")) junk = "%PDF-1.6 %";
+    let chars = "����@#$%&*!?^~ÿØàæ¿¼§¶ÑÞ0123456789abcdefXYZ";
+    for (let i = 0; i < 180; i++) {
+        junk += chars[Math.floor(Math.random() * chars.length)];
+    }
+    printLine(junk);
+}
+
+function feh(target) {
+    if (!target) target = ".";
+    let path = resolvePath(target);
+    if (!path) return printLine("feh: " + target + ": No such file or directory");
+    if (isLocked(path)) return printLine("feh: " + target + ": Permission denied");
+
+    let node = getNode(path);
+    if (typeof node != "object") {
+        if (/\.(jpg|png|gif)$/.test(target)) return showFile(node);
+        return printLine("feh: " + target + ": not a picture");
+    }
+
+    let pics = Object.keys(node).filter(n => /\.(jpg|png|gif)$/.test(n)).sort();
+    if (pics.length == 0) return printLine("feh: no pics in " + target);
+
+    let html = '<div class="gallery">';
+    for (let name of pics) {
+        html += '<a href="' + node[name] + '" target="_blank"><img src="' + node[name] + '" alt="' + name + '" loading="lazy"></a>';
+    }
+    printHtml(html + "</div>");
+    printLine(pics.length + " pics, click one to see it full size");
+}
+
+function zathura(target) {
+    if (!target) return printLine("usage: zathura <file.pdf>");
+    let path = resolvePath(target);
+    if (!path) return printLine("zathura: " + target + ": No such file or directory");
+    if (isLocked(path)) return printLine("zathura: " + target + ": Permission denied");
+    if (!target.endsWith(".pdf")) return printLine("zathura: " + target + ": not a pdf");
+    showFile(getNode(path));
 }
 
 function tree(args) {
@@ -320,7 +367,7 @@ function tree(args) {
 
     walk(getNode(path), "", path.length == 0);
     lines.push("");
-    lines.push(dirs + (dirs == 1 ? " directory, " : " directories, ") + files + (files == 1 ? " file" : " files"));
+    lines.push(dirs + " directories, " + files + " files");
     printHtml("<pre>" + lines.join("\n") + "</pre>");
 }
 
@@ -332,9 +379,10 @@ function openLink(want) {
     if (found) {
         printLine("opening " + found.url + " ...");
         window.open(found.url, "_blank", "noopener");
-    } else {
-        printLine((want ? "open: no link called '" + want + "'. " : "") + "try one of: " + links.map(l => short(l.name)).join(", "));
+        return;
     }
+    if (want) printLine("open: no link called '" + want + "'");
+    printLine("try one of: " + links.map(l => short(l.name)).join(", "));
 }
 
 // oneko
@@ -662,7 +710,7 @@ function fortune(args) {
     else printLine(f);
 }
 
-// sl
+// sl, for when you typo ls
 const trainArt = [
     "      ( )  (  )   (    )",
     "        o",
@@ -684,17 +732,34 @@ async function train() {
     let trainWidth = Math.max(...trainArt.map(l => l.length));
     let frame = 0;
     for (let pos = width; pos > -trainWidth; pos -= 2) {
-        let art = frame % 4 < 2 ? trainArt : smokeArt.concat(trainArt.slice(2));
-        pre.textContent = art.map(line => (pos >= 0 ? " ".repeat(pos) + line : line.slice(-pos)).slice(0, width)).join("\n");
+        let art = trainArt;
+        if (frame % 4 >= 2) art = smokeArt.concat(trainArt.slice(2));
+
+        let text = "";
+        for (let line of art) {
+            if (pos >= 0) line = " ".repeat(pos) + line;
+            else line = line.slice(-pos);
+            text += line.slice(0, width) + "\n";
+        }
+        pre.textContent = text;
         frame++;
         await sleep(40);
     }
     pre.parentNode.remove();
 }
 
-// konami code
 const konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 let konamiPos = 0;
+
+// note.enc is scrambled so the flag isnt just sitting in the source. no peeking
+function unscramble(text, key) {
+    let raw = atob(text);
+    let out = "";
+    for (let i = 0; i < raw.length; i++) {
+        out += String.fromCharCode(raw.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+    }
+    return out;
+}
 
 window.addEventListener("keydown", e => {
     if (e.repeat || ["Shift", "Control", "Alt", "Meta", "CapsLock"].includes(e.key)) return;
@@ -713,6 +778,7 @@ window.addEventListener("keydown", e => {
         printHtml('<span class="dim">you already know the code. ~/.secrets is open.</span>');
     } else {
         secretsUnlocked = true;
+        homeFolder[".secrets"]["note.enc"] = unscramble(homeFolder[".secrets"]["note.enc"], konami.join(""));
         document.body.classList.add("flash");
         setTimeout(() => document.body.classList.remove("flash"), 1200);
         printHtml('<div class="big">CHEAT CODE ACCEPTED</div><span class="green">access granted. ~/.secrets is unlocked. try: cd .secrets</span>');
